@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Melancholy Quill - Where thoughts find solace</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Lora:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #1a1a2e;
+            color: #e0e0e0;
+            font-family: 'Lora', serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('https://source.unsplash.com/random/1920x1080/?gloomy,mist,forest,rainy');
+            background-size: cover;
+            background-position: center;
+            opacity: 0.1;
+            z-index: -1;
+        }
+
+        .container {
+            text-align: center;
+            background-color: rgba(26, 26, 46, 0.8);
+            padding: 40px 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.5);
+            max-width: 600px;
+            width: 90%;
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            color: #d1b8e4;
+            margin-bottom: 25px;
+            font-size: 2.5rem;
+        }
+
+        .slogan {
+            font-style: italic;
+            color: #a0a0a0;
+            margin-bottom: 40px;
+            font-size: 1.1rem;
+        }
+
+        .btn-open-letter {
+            background-color: #5c6270;
+            border-color: #5c6270;
+            color: #e0e0e0;
+            padding: 12px 30px;
+            font-size: 1.2rem;
+            border-radius: 5px;
+            transition: background-color 0.3s ease, border-color 0.3s ease;
+        }
+
+        .btn-open-letter:hover {
+            background-color: #727a8d;
+            border-color: #727a8d;
+            color: #fff;
+        }
+
+        .modal-content {
+            background-color: #2b2b3b;
+            color: #e0e0e0;
+            border-radius: 10px;
+            border: 1px solid #4a4a6e;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .modal-header {
+            border-bottom: 1px solid #4a4a6e;
+            color: #d1b8e4;
+        }
+
+        .modal-header .btn-close {
+            filter: invert(1);
+        }
+
+        .modal-body {
+            white-space: pre-wrap;
+            text-align: left;
+            line-height: 1.7;
+            font-size: 1.05rem;
+            max-height: 70vh;
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            border-top: 1px solid #4a4a6e;
+        }
+
+        .song-list {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed #4a4a6e;
+            font-size: 0.95rem;
+        }
+
+        .song-list h6 {
+            color: #d1b8e4;
+            margin-bottom: 15px;
+        }
+
+        .song-list ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .song-list ul li {
+            margin-bottom: 8px;
+        }
+
+        .song-list ul li a.song-link {
+            color: #a0a0a0;
+            text-decoration: none;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .song-list ul li a.song-link:hover {
+            color: #d1b8e4;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Melancholy Quill</h1>
+    <p class="slogan">Where thoughts find solace.</p>
+    <button type="button" class="btn btn-open-letter" data-bs-toggle="modal" data-bs-target="#letterModal">
+        เปิดบันทึกการเดินทาง
+    </button>
+</div>
+
+<div class="modal fade" id="letterModal" tabindex="-1" aria-labelledby="letterModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="letterModalLabel">บันทึกการเดินทางของ Melancholy Quill</h5>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <div class="modal-body">
+                <h5 style="color: #d1b8e4; text-align: center; margin-bottom: 20px;">จดหมายถึง... บาดแผลที่ไม่มีวันหาย</h5>
+                <p id="letter-content"></p>
+
+                <div class="song-list">
+                    <h6>เพลงที่เกี่ยวข้องกับความรู้สึกนี้:</h6>
+                    <p style="font-style: italic; color: #a0a0a0;">
+                        <audio controls id="autoplay-audio">
+                            เบราว์เซอร์ของคุณไม่รองรับการเล่นไฟล์เสียง
+                        </audio>
+                    </p>
+                    <ul id="song-list-ul">
+                        </ul>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">ปิด</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // ข้อมูลเนื้อหาจดหมาย
+        const letterContent = `
+ฉันไม่รู้ว่าควรจะเริ่มต้นจากตรงไหนดี... ความรู้สึกข้างในมันสับสนปนเปกันไปหมด มันไม่ได้โหยหาจนขาดใจ แต่ก็ไม่เข้าใจว่าทำไมฉันยังติดอยู่กับความมืดมิดนี้ เพื่อนสนิทที่รู้จักกันมานานยังต้องเอ่ยปากถามว่า "ทำไมมึงยังอยู่ตรงนี้ มึงควรไปได้แล้ว!" แต่ฉันก็ตอบได้แค่คำสั้นๆ ที่ไร้เรี่ยวแรงว่า "ไม่รู้สิ... ไม่รู้ตัวเองเหมือนกันว่าจะเอายังไงต่อ"
+
+ทำไมฉันถึงตัดเธอออกไปจากชีวิตไม่ได้ ทั้งๆ ที่ฉันก็คิดว่าตัวเองพร้อมแล้ว... พร้อมที่จะเดินหน้า พร้อมที่จะลืมทุกอย่าง แต่พอจะก้าวขาออกไป... มันก็เหมือนมีโซ่ตรวนที่มองไม่เห็นพันธนาการฉันไว้กับอดีต ได้แต่พูดกับตัวเองซ้ำๆ ว่า "ต้องทำยังไงถึงจะเอาเธอกลับมา?" หรือ "ต้องทำยังไงถึงจะตัดเธอออกไปได้?" สองคำถามที่ขัดแย้งกันเอง จนฉันหาทางออกไม่เจอ
+
+เธอจำได้ไหม? วันที่ฉันรวบรวมความกล้าทั้งหมดที่มี ในวันที่ฉันยังเป็นเด็กกระโปกที่ติดอยู่กับโลกของเกม เรียนก็ได้แค่ครึ่งๆ กลางๆ วันนั้นฉันบอกเธอว่าฉันชอบเธอ... แต่เธอรู้ไหมว่าจนถึงตอนนี้ เธอจำมันไม่ได้ด้วยซ้ำ? สิ่งที่ฉันเคยคิดว่าเป็นจุดเริ่มต้นของโลกใบใหม่ กลับเป็นเพียงเรื่องเล็กน้อยที่ไม่มีความหมายอะไรเลยสำหรับเธอ
+
+ความรักครั้งแรกของฉัน... ที่ก่อตัวขึ้นจากความไม่ประสีประสาของเด็กคนหนึ่ง เธอทำให้ฉันได้รู้จักโลกนี้ ได้รู้จักความรู้สึกที่ยิ่งใหญ่ จนตัวตนของฉันเปลี่ยนไปจากเดิมอย่างสิ้นเชิง ฉันคิดว่าเธอทำให้ฉันโตขึ้น แต่เธอไม่เคยรู้เลยว่าฉันรักเธอมากแค่ไหน รักแบบบ้าๆ ตามประสาเด็กที่ไม่เคยมีให้ใครมาก่อน ไม่เหมือนความรักของคนทั่วไป
+
+แต่แล้ว... โลกทั้งใบของฉันก็พังทลายลงในวันนั้น วันที่เธอบอกเลิกฉันตอน ม.1 เธอบอกว่า "ขอโทษ ไม่ได้ตั้งใจ" แต่ฉันก็รู้ดีว่ามันเป็นแค่คำพูดรักษาน้ำใจ คำพูดที่ไร้ความหมายสิ้นดี เพราะเพียงพริบตาเดียว เธอก็ไปคบกับเพื่อนสนิทของฉัน...
+
+มันเลวร้ายยิ่งกว่านรกขุมไหนๆ ที่ต้องทนเห็นภาพบาดตาบาดใจทุกวัน ในห้องเรียนเดียวกัน... เราสามคน อยู่ในห้องนั้นด้วยกันทุกวันที่มาเรียน เธอรู้ไหมว่ามันทรมานขนาดไหน? ที่ต้องเห็นคนที่รักไปหัวเราะ มีความสุข สัมผัสกันและกันอยู่ตรงหน้าฉันทุกวัน เป็นเวลานานถึงสามปี ตั้งแต่ ม.1 จนจบ ม.3... มันคือการกรีดแทงซ้ำๆ ลงบนบาดแผลที่ไม่เคยแห้งสนิท
+
+เวลาผ่านไป... ฉันเห็นเธอมีคนรักใหม่ตอน ปวช.1 ไม่ก็ 2 พวกเขาหวานใส่กัน ลงรูปคู่กันอย่างเปิดเผย แล้วก็เป็นแบบนั้นมาตลอด... ฉันคิดว่ามันคงไม่แย่ไปกว่านี้แล้ว
+
+แต่แล้ว... เธอก็กลับมา วันที่เธอเลิกกับแฟนเก่า เธอกลับมาหาฉัน ตอนที่ฉันกำลังฟังเพลงเศร้า... ฉันตกใจมาก หัวใจเต้นแรง ความหวังที่ไม่ควรจะเกิดขึ้น กลับพุ่งพล่านขึ้นมาอีกครั้ง เธอเล่าทุกอย่างให้ฉันฟัง... ทุกความเจ็บปวดของเธอ ทุกเรื่องราวการเลิกราของเธอ... และฉันก็เฝ้าฟังอย่างตั้งใจ คิดว่านี่คือโอกาสสุดท้ายแล้ว ที่ฉันจะได้กลับไปแก้ไขทุกอย่าง จะไม่ยอมเสียเธอไปอีกแล้ว ฉันรวบรวมความกล้าทั้งหมดที่มีในชีวิต ขอเธอว่า "ขอโอกาสอีกครั้งได้ไหม"
+
+แล้วคำตอบที่ฉันได้รับจากเธอ ก็คือมีดคมๆ ที่กรีดลึกไปในใจอีกครั้ง เธอมองหน้าฉัน แล้วพูดออกมาด้วยน้ำเสียงที่เย็นชา ไร้ความรู้สึกว่า "เราเคยบอกไปแล้วนี่ว่าคนมันไม่ใช่ พยายามยังไงก็ไม่ใช่อยู่ดี"
+
+คำพูดนั้นมันดังอยู่ในหัวฉันซ้ำๆ จนถึงตอนนี้ มันดังก้องอยู่ในความเงียบงัน... ตลอดเวลาที่ผ่านมา ความพยายามทั้งหมดของฉัน ความรักทั้งหมดของฉัน การที่ฉันทำทุกอย่างเพื่อเธอ... มันไร้ความหมายอย่างนั้นหรือ? ทำไมเธอถึงทักมาหาฉัน ทั้งๆ ที่เธอมีเพื่อนมากมายที่รู้เรื่องนี้ ทำไมต้องเป็นฉัน? ทำไมต้องทำให้ฉันมีความหวัง แล้วก็พังมันลงอย่างเลือดเย็น? เธอไม่เคยแคร์ความรู้สึกฉันเลยใช่ไหม?
+
+ฉันก็แค่... ของตายในสายตาเธออย่างนั้นหรอ? ที่เธอจะกลับมาหาเมื่อไหร่ก็ได้ เมื่อเธอต้องการที่ระบาย ต้องการคนรับฟัง เมื่อเธอมีปัญหาแล้วไม่รู้จะไปหาใคร... แต่พอฉันพยายามจะยื้อไว้ไม่ให้เธอไป ไม่ให้เธอตัดฉันออกจากชีวิต เธอกลับมองว่ามันน่ารำคาญ ไล่ฉันเหมือนขยะ ด่าฉันเสียๆ หายๆ... แต่ฉันก็ยังโง่ดื้อดึงที่จะขอให้เธอไม่บล็อก... และสุดท้ายเธอก็ยอม... ยอมที่จะไม่บล็อก เพราะเธอรู้ว่าฉันจะไม่ไปไหน... ใช่ไหม?
+
+ฉันเหมือนไม่มีตัวตนอยู่ในความรู้สึกของเธอเลย... เธอไม่แม้แต่จะนึกถึงฉัน... นอกจากตอนที่เธอต้องการฉัน!
+
+ทุกวันนี้ เวลาที่ปัญหาต่างๆ โถมเข้ามาใส่ฉัน... ฉันไม่มีใครเลย ฉันเคว้งคว้าง หงุดหงิดไปหมด แต่ก็ทำอะไรไม่ได้นอกจากกินยาพาราแล้วนอนหลับไปชั่วคราว แต่ความเครียด ความเจ็บปวดข้างในมันก็ยังคงจำฝังลึก ไม่หายไปไหน
+
+ฉันยังคงเซฟรูปเธอเอาไว้... ตั้งแต่ ม.1 จนถึงตอนนี้ รูปเธอ รูปเธอกับแฟนเก่าๆ ข้อความต่างๆ ทั้งหมดอยู่ใน Google Drive... เหมือนเก็บหลักฐานของความเจ็บปวดเอาไว้ตอกย้ำตัวเองทุกวัน เวลาปกติ ฉันก็พยายามใช้ชีวิตเหมือนไม่มีอะไรเกิดขึ้น ตื่นนอน ไปเรียน เล่นเกม เล่นกีฬา ออกกำลังกาย กลับบ้าน นอน... แต่พอเจออะไรที่มันตรงกับเรื่องของเราในโซเชียล... สมองมันก็สั่งให้ย้อนกลับไปนึกถึงช่วงเวลาเลวร้ายเหล่านั้นอีกครั้ง...
+
+ทำไม... ทำไมทุกอย่างที่ฉันพยายามทำมา มันถึงต้องพังทุกครั้งเลย?
+นี่ฉันทำมันพังอีกแล้วหรอ...? แก้วที่ฉันอุตส่าห์พยายามซ่อม พยายามต่อชิ้นส่วนที่แตกหัก...
+ฉันทำมันพังอีกแล้วใช่ไหม...?
+`;
+        
+        // ใส่เนื้อหาจดหมายลงใน Modal
+        document.getElementById('letter-content').innerText = letterContent.trim();
+        
+        var modalElement = document.getElementById('letterModal');
+        var audioPlayer = document.getElementById('autoplay-audio');
+        var songListUl = document.getElementById('song-list-ul');
+        var playbackInterval;
+
+        // ข้อมูลเพลงทั้งหมด (คุณสามารถเพิ่มหรือแก้ไขข้อมูลที่นี่ได้)
+        // **สำคัญ: url ต้องเป็นลิงก์ไฟล์ .mp3 โดยตรง**
+        var songsData = [
+            { title: 'ถ้าคิดถึงเธอขึ้นมา - guncharlie', url: 'MY FIRST STORY - 鴉 (Audio).mp3', startTime: "00:00", endTime: "00:30" },
+            { title: 'กลับมาเพื่อบอกลา (JUST TO LET ME KNOW) - Paper Planes', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-2.mp3', startTime: "00:15", endTime: "00:45" },
+            { title: 'เธอสวยที่สุดในชุดสีขาว (Reminisce) - Paper Planes', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-3.mp3', startTime: "01:00", endTime: "01:40" },
+            { title: 'ตกลงฉันคิดไปเองใช่ไหม - Bright Vachirawit', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-4.mp3', startTime: "00:30", endTime: "01:00" },
+            { title: 'รักใครไม่ไหว - Three Man Down', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-5.mp3', startTime: "00:40", endTime: "01:20" },
+            { title: 'ฝันถึงแฟนเก่า - Three Man Down', url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-6.mp3', startTime: "01:10", endTime: "01:50" },
+            { title: 'My First Story - Hyenna' , url: 'https://www.soundhelix.com/examples/mp3/SoundHelix-Song-7.mp3', startTime: "02:00", endTime: "02:45" },
+            { title: 'My First Story - 鴉 (Karasu)' , url: 'MY FIRST STORY - 鴉 (Audio) - MY FIRST STORY Official YouTube Channel.mp3', startTime: "03:06", endTime: "04:09" },
+            { title: 'My First Story - 告白 (Kokuhaku)' , url: 'MY FIRST STORY - 鴉 (Audio) - MY FIRST STORY Official YouTube Channel.mp3', startTime: "03:06", endTime: "4:09" }
+        ];
+
+        // ฟังก์ชันสำหรับแปลงรูปแบบเวลาจาก นาที:วินาที เป็นวินาที
+        function timeToSeconds(timeString) {
+            if (!timeString) return 0;
+            const parts = timeString.split(':');
+            const minutes = parseInt(parts[0], 10) || 0;
+            const seconds = parseInt(parts[1], 10) || 0;
+            return minutes * 60 + seconds;
+        }
+
+        // สร้างรายการเพลงใน HTML จากข้อมูลในอาร์เรย์ songsData
+        songsData.forEach(function(song, index) {
+            const li = document.createElement('li');
+            li.innerHTML = `<a href="#" class="song-link" data-index="${index}">${song.title}</a>`;
+            songListUl.appendChild(li);
+        });
+
+        // กำหนดระดับเสียงเริ่มต้น (10%)
+        audioPlayer.volume = 0.1;
+
+        // เมื่อ Modal ถูกเปิด
+        modalElement.addEventListener('show.bs.modal', function () {
+            // โค้ดส่วนนี้จะทำงานเมื่อ Modal ถูกเปิด
+            // (สามารถใส่โค้ดเล่นเพลงอัตโนมัติเพลงแรกได้หากต้องการ)
+        });
+
+        // เมื่อ Modal ถูกปิด
+        modalElement.addEventListener('hide.bs.modal', function () {
+            audioPlayer.pause();
+            audioPlayer.currentTime = 0; // ย้อนกลับไปเริ่มต้นใหม่
+            if (playbackInterval) {
+                clearInterval(playbackInterval);
+            }
+        });
+
+        // ดักจับการคลิกที่ลิงก์เพลง
+        songListUl.addEventListener('click', function(event) {
+            event.preventDefault(); // ป้องกันการเปลี่ยนหน้าเมื่อคลิกที่ลิงก์
+            
+            const target = event.target;
+            if (target.classList.contains('song-link')) {
+                const songIndex = parseInt(target.dataset.index, 10);
+                const song = songsData[songIndex];
+
+                // หยุดเพลงเก่าก่อน (ถ้ามี)
+                audioPlayer.pause();
+                if (playbackInterval) {
+                    clearInterval(playbackInterval);
+                }
+
+                // ตั้งค่าเพลงใหม่
+                audioPlayer.src = song.url;
+                audioPlayer.load(); // โหลดเพลงใหม่
+
+                // เมื่อเพลงโหลดเสร็จ (canplaythrough) ค่อยเริ่มเล่น
+                audioPlayer.addEventListener('canplaythrough', function onCanPlay() {
+                    audioPlayer.currentTime = timeToSeconds(song.startTime); // ตั้งค่าเวลาเริ่มต้น
+                    audioPlayer.play();
+                    
+                    // เริ่มการตรวจสอบเวลา
+                    playbackInterval = setInterval(function() {
+                        if (audioPlayer.currentTime >= timeToSeconds(song.endTime)) {
+                            audioPlayer.pause();
+                            audioPlayer.currentTime = timeToSeconds(song.startTime); // วนกลับไปเริ่มใหม่
+                            clearInterval(playbackInterval);
+                        }
+                    }, 100);
+                    
+                    // ลบ Event Listener นี้ออกเพื่อไม่ให้ทำงานซ้ำ
+                    audioPlayer.removeEventListener('canplaythrough', onCanPlay);
+                });
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
